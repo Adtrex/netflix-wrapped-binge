@@ -49,7 +49,7 @@ class SoundEngine {
   private muteCbs = new Set<(m: boolean) => void>();
   private samples = new Map<string, AudioBuffer[]>();
   private tracks = new Map<string, AudioBuffer>();
-  /** Genre score per chapter act (setup = Chapter One, binge = Two, reveal = Three). */
+  /** Genre score per chapter act (binge = Chapter Two, reveal = Three; Chapter One keeps its own track). */
   private genreFiles: Record<string, string> = {};
   private genreByAct: Partial<Record<Exclude<Act, null>, string>> = {};
   private genreLoading = new Set<string>();
@@ -174,9 +174,9 @@ class SoundEngine {
     }
   }
 
-  /** Score Chapters One, Two and Three with the viewer's top three genre families. */
+  /** Chapter One always plays its own track ("Drill Strings"); Chapters Two and Three are scored with the viewer's top two genre families. */
   setGenres(families: string[]) {
-    const acts = ['setup', 'binge', 'reveal'] as const;
+    const acts = ['binge', 'reveal'] as const;
     const next: Partial<Record<Exclude<Act, null>, string>> = {};
     acts.forEach((a, i) => { if (families[i]) next[a] = families[i]; });
     if (JSON.stringify(next) === JSON.stringify(this.genreByAct)) return;

@@ -6,16 +6,16 @@ All audio in Binge Tape is real recorded sound, stored in `public/sounds/` and l
 
 | File | Track | Artist | Licence | Used for |
 | --- | --- | --- | --- | --- |
-| `music-setup.mp3` | "Digital Clouds" | [Mixkit](https://mixkit.co/free-stock-music/) | Mixkit Stock Music Free License (no attribution required) | Chapter one |
+| `music-setup.mp3` | ["Drill Strings" (Cinematic Trap Drill)](https://www.youtube.com/watch?v=Q8vfpVPTD40) (first 96 seconds) | Infraction | Infraction "No Copyright Music" (credit required; confirm the licence covers use in a web app) | Chapter one |
 | `music-binge.mp3` | "Funkee Monkeee" | [Mixkit](https://mixkit.co/free-stock-music/) | Mixkit Stock Music Free License | Chapter two |
 | `music-reveal.mp3` | "Phoenix" (section from 3:15) | [Scott Buckley](https://www.scottbuckley.com.au) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (attribution required) | Chapter three (reveals) |
 | `music-credits.mp3` | ["Slow Pop"](https://mixkit.co/free-stock-music/instrument/acoustic-guitar/) (Mixkit #351) | Arulo, via [Mixkit](https://mixkit.co/free-stock-music/) | Mixkit Stock Music Free License (attribution not required, credited anyway) | End credits, post-credits scene and finale |
 
-Each track is trimmed to about 96 seconds with fades and loudness-normalised. The Scott Buckley credit (required by CC BY) and the Arulo credit are also shown in the site footer. Keep them there.
+Each track is trimmed to about 96 seconds with fades and loudness-normalised. The Infraction and Scott Buckley credits (both required) and the Arulo credit are also shown in the site footer. Keep them there.
 
 ## Genre scores
 
-Chapters One, Two and Three are scored with the viewer's top three genres (Chapter One = #1 genre, and so on), worked out in `src/audio/genreMusic.ts`. If there is no genre data (posters & genres switched off, or no TMDB key), or a viewer has fewer than three genres, those chapters use the default tracks above. All genre tracks are from [Mixkit](https://mixkit.co/free-stock-music/) under the Mixkit Stock Music Free License (no attribution required), trimmed to 96 seconds and loudness-normalised.
+Chapter One always plays "Drill Strings". Chapters Two and Three are scored with the viewer's top two genres (Chapter Two = #1 genre, Chapter Three = #2), worked out in `src/audio/genreMusic.ts`. If there is no genre data (posters & genres switched off, or no TMDB key), or a viewer has fewer than two genres, those chapters use the default tracks above. All genre tracks are from [Mixkit](https://mixkit.co/free-stock-music/) under the Mixkit Stock Music Free License (no attribution required), trimmed to 96 seconds and loudness-normalised.
 
 | File | Genres | Mixkit track |
 | --- | --- | --- |

@@ -893,17 +893,14 @@ function PersonaSlide(p: SlideProps) {
         <div className="buffer">
           <div className="spinner" />
           <p className="m tabular">{pctv}%</p>
-          <p className="serif">Buffering your personality…</p>
+          <p className="serif">Rewinding your tape…</p>
         </div>
       )}
       {phase !== 'buffer' && (
         <div className="persona-stage">
+          <div className="tape-wrap">
           <div className="card3d" ref={card}>
             <div className="card-inner">
-              <div className="card-face card-back">
-                <span className="display">B</span>
-                <span className="micro">BINGE TAPE · {p.s.year}</span>
-              </div>
               <div className="card-face card-front">
                 <div className="foil" />
                 <span className="micro">{possessive(p.who)} viewer persona</span>
@@ -913,6 +910,21 @@ function PersonaSlide(p: SlideProps) {
                 <span className="micro persona-why">{per.reason}</span>
               </div>
             </div>
+          </div>
+          {/* the tape: reels spin while it "loads", then it ejects and the card rises out from behind it */}
+          <div className="tape" aria-hidden="true">
+            <i className="tape-screw tl" /><i className="tape-screw tr" /><i className="tape-screw bl" /><i className="tape-screw br" />
+            <div className="tape-label">
+              <span className="tape-label-top"><b>BINGE TAPE</b><span>SP · T-120</span></span>
+              <span className="tape-title">{possessive(p.who)} persona</span>
+              <span className="tape-label-foot">{p.s.year}</span>
+            </div>
+            <div className="tape-window">
+              <span className="tape-pack big"><i className="tape-hub" /></span>
+              <span className="tape-pack small"><i className="tape-hub" /></span>
+            </div>
+            <div className="tape-foot"><i className="tape-grip" /><span className="tape-logo">VHS</span><i className="tape-grip" /></div>
+          </div>
           </div>
           {phase === 'flip' && <div className="burst" aria-hidden="true">{Array.from({ length: 24 }, (_, i) => <i key={i} style={{ '--a': `${i * 15}deg` } as CSSProperties} />)}</div>}
           {phase === 'flip' && p.s.secondary.length > 0 && (

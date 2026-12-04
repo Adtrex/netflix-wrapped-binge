@@ -223,7 +223,7 @@ export function Footer() {
         when enabled. This product uses the TMDB API but is not endorsed or certified by TMDB.
       </span>
       <span>
-        Music: “Slow Pop” by Arulo, via <a href="https://mixkit.co/free-stock-music/" target="_blank" rel="noreferrer">Mixkit</a>. “Phoenix” by Scott Buckley (
+        Music: “Drill Strings” by <a href="https://www.youtube.com/watch?v=Q8vfpVPTD40" target="_blank" rel="noreferrer">Infraction</a>. “Slow Pop” by Arulo, via <a href="https://mixkit.co/free-stock-music/" target="_blank" rel="noreferrer">Mixkit</a>. “Phoenix” by Scott Buckley (
         <a href="https://www.scottbuckley.com.au" target="_blank" rel="noreferrer">scottbuckley.com.au</a>), licensed under{' '}
         <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. Additional music and sound effects from{' '}
         <a href="https://mixkit.co" target="_blank" rel="noreferrer">Mixkit</a>.

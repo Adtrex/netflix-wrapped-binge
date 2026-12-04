@@ -406,3 +406,63 @@
 }
 @media (max-width: 599px) { .gn-label b { font-size: min(calc(var(--fs) * .7), 30cqw, 34cqh); } }
 .ad-pin.start { left: 0; transform: none; } .ad-pin.end { left: auto; right: 0; transform: none; }
+
+/* ── Persona: tape reveal (a VHS ejects, the card rises out from behind it) ── */
+.tape-wrap { position: relative; display: grid; place-items: center; }
+.persona .card-inner, .persona.card .card-inner, .persona.shake .card-inner, .persona.flip .card-inner { transform: rotateX(var(--rx)) rotateY(var(--ry)); }
+.persona .card3d { opacity: 0; transform: translateY(14%) scale(.92); transition: opacity 500ms ease 150ms, transform 900ms var(--ease-cinematic) 150ms; }
+.persona.shake .card3d { animation: float 4s ease-in-out infinite; }
+.persona.flip .card3d { opacity: 1; transform: none; transition-delay: 380ms; }
+
+.tape {
+  position: absolute; left: 50%; top: 50%; width: min(420px, 84vw); aspect-ratio: 1.82; margin: calc(min(420px, 84vw) / -3.64) 0 0 calc(min(420px, 84vw) / -2);
+  display: flex; flex-direction: column; gap: 5%; padding: 4.5% 7% 3%; z-index: 2;
+  /* matte black plastic: fine grain + soft top light */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #262626 0%, #171717 40%, #121212 100%);
+  border-radius: 5px 5px 3px 3px;
+  box-shadow: 0 30px 60px -10px rgba(0,0,0,.85), 0 2px 0 #050505, inset 0 1px 0 rgba(255,255,255,.09), inset 0 -2px 3px rgba(0,0,0,.6), inset 1px 0 0 rgba(255,255,255,.04), inset -1px 0 0 rgba(255,255,255,.04);
+  animation: tapeIn 600ms var(--ease-out) both;
+}
+@keyframes tapeIn { from { opacity: 0; transform: translateY(24px); } }
+.persona.shake .tape { animation: shake 160ms infinite; }
+.persona.flip .tape { animation: tapeOut 620ms cubic-bezier(.55, 0, .8, .4) both; }
+@keyframes tapeOut { 25% { transform: translateY(-6%); } to { transform: translateY(70vh) rotate(4deg); opacity: 0; } }
+
+.tape-screw { position: absolute; width: 2.4%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #3a3a3a, #0a0a0a 70%); box-shadow: inset 0 0 0 1px #000, 0 1px 0 rgba(255,255,255,.05); }
+.tape-screw.tl { left: 2.6%; top: 5%; } .tape-screw.tr { right: 2.6%; top: 5%; } .tape-screw.bl { left: 2.6%; bottom: 6%; } .tape-screw.br { right: 2.6%; bottom: 6%; }
+
+/* paper sticker, slightly off-square like it was put on by hand */
+.tape-label {
+  position: relative; display: flex; flex-direction: column; gap: 2px; padding: 2.4% 3.5% 2%; color: #1b1b1b; transform: rotate(-.4deg);
+  background: repeating-linear-gradient(180deg, transparent 0 13px, rgba(60,90,140,.16) 13px 14px), linear-gradient(180deg, #f3efe6, #e6e0d3);
+  border-radius: 1px; box-shadow: 0 1px 1px rgba(0,0,0,.5), inset 0 0 0 1px rgba(0,0,0,.06);
+}
+.tape-label-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #c8102e; padding-bottom: 2px; font-size: clamp(8px, 2.1vw, 10px); font-weight: 700; letter-spacing: .12em; color: #6b6b6b; }
+.tape-label-top b { color: #c8102e; letter-spacing: .14em; }
+.tape-title { font-family: 'Segoe Print', 'Bradley Hand', 'Marker Felt', 'Comic Neue', cursive; font-size: clamp(14px, 4vw, 20px); line-height: 1.25; color: #1c2a5a; transform: rotate(-1.2deg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tape-label-foot { align-self: flex-end; font-family: 'Segoe Print', 'Bradley Hand', 'Marker Felt', cursive; font-size: clamp(10px, 2.6vw, 13px); color: #1c2a5a; margin-top: -4px; }
+
+/* smoked window with the two packs of wound tape behind it */
+.tape-window {
+  position: relative; flex: 1; margin: 0 16%; display: flex; justify-content: space-between; align-items: center; padding: 0 5%; overflow: hidden;
+  background: #0b0b0b; border-radius: 3px; box-shadow: inset 0 2px 6px rgba(0,0,0,.9), 0 1px 0 rgba(255,255,255,.06);
+}
+.tape-window::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,255,255,.10) 0 18%, transparent 30% 62%, rgba(255,255,255,.05) 70%, transparent 80%); pointer-events: none; }
+.tape-pack { position: relative; display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; background: repeating-radial-gradient(circle, #2b2019 0 1px, #362820 1px 2.5px); box-shadow: inset 0 0 6px rgba(0,0,0,.8); }
+.tape-pack.big { width: 44%; } .tape-pack.small { width: 30%; }
+.tape-hub {
+  width: 50%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, #0b0b0b 0 24%, transparent 25%), repeating-conic-gradient(#d9d5cc 0 46deg, #2b2019 46deg 60deg);
+  -webkit-mask: radial-gradient(circle, #000 0 69%, transparent 70%); mask: radial-gradient(circle, #000 0 69%, transparent 70%);
+  animation: tapeSpin 2.4s linear infinite;
+}
+.tape-pack.big .tape-hub { width: 34%; }
+.persona.shake .tape-hub { animation-duration: .35s; }
+@keyframes tapeSpin { to { transform: rotate(360deg); } }
+
+.tape-foot { display: flex; align-items: center; justify-content: space-between; gap: 8%; }
+.tape-grip { flex: 1; height: 10px; max-width: 26%; background: repeating-linear-gradient(90deg, #0d0d0d 0 2px, #222 2px 4px); border-radius: 1px; }
+.tape-logo { font-weight: 900; font-style: italic; font-size: clamp(11px, 3vw, 15px); letter-spacing: .08em; color: #141414; text-shadow: 0 1px 0 rgba(255,255,255,.08), 0 -1px 0 #000; }
+@media (prefers-reduced-motion: reduce) { .tape-hub { animation: none; } }
