@@ -21,6 +21,7 @@ export const Icon = {
   search: I(<><circle cx="11" cy="11" r="6.5" /><path d="M16 16l5 5" /></>),
   share: I(<><path d="M12 3v13M7 8l5-5 5 5" /><path d="M5 13v8h14v-8" /></>),
   download: I(<><path d="M12 3v13M7 11l5 5 5-5" /><path d="M5 21h14" /></>),
+  upload: I(<><path d="M12 16V4M7 9l5-5 5 5" /><path d="M4 15v5h16v-5" /></>),
   copy: I(<><rect x="8" y="8" width="12" height="12" /><path d="M4 16V4h12" /></>),
   check: I(<path d="M4 12l5 5L20 6" />),
   sound: I(<><path d="M4 9h4l5-4v14l-5-4H4z" /><path d="M16 9c1.5 1.5 1.5 4.5 0 6M18.5 6.5c3 3 3 8 0 11" /></>),

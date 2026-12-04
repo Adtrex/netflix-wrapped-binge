@@ -73,7 +73,7 @@
 /* Phone tab bar (spec §8) */
 .tabbar { display: none; }
 @media (max-width: 599px) {
-  .tabbar { display: grid; grid-template-columns: repeat(3, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; background: rgba(0,0,0,.94); border-top: 1px solid var(--rule); padding-bottom: var(--safe-b); }
+  .tabbar { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; background: rgba(0,0,0,.94); border-top: 1px solid var(--rule); padding-bottom: var(--safe-b); }
   .tabbar button { padding: 14px 0; color: var(--ink); }
 }
 

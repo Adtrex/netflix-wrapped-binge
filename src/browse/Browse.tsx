@@ -5,9 +5,10 @@ import type { Stats, TitleStat } from '../engine/types';
 import { fmtDate, fmtHours, fmtInt, fmtTime, MONTHS } from '../engine/format';
 import { dayNum } from '../engine/stats';
 import { Icon, Poster } from '../components/ui';
-import { Footer } from '../components/chrome';
+import { Footer, SampleNudge } from '../components/chrome';
 import { img } from '../lib/enrich';
 import { openTip, tipsOn } from '../lib/support';
+import { track } from '../lib/analytics';
 
 interface Row { id: string; title: string; items: TitleStat[]; kind?: 'top10' | 'progress' }
 
@@ -141,8 +142,10 @@ export function Browse() {
                   <button className="btn" onClick={() => setOpen(hero)}><Icon.info /> More info</button>
                 </div>
                 <div className="row bh-extra">
-                  <button className="btn outline" onClick={() => go('share')}><Icon.share /> Share</button>
+                  {!store.isSample && <button className="btn outline" onClick={() => go('share')}><Icon.share /> Share</button>}
                   {tipsOn && <button className="btn outline" onClick={() => openTip('browse')}>🍿 Fund my next binge</button>}
+                  {!store.isSample && <button className="btn outline hide-phone" onClick={() => go('upload')}><Icon.upload /> Upload another file</button>}
+                  {store.isSample && <button className="btn light hide-phone" onClick={() => { track('sample_cta', { where: 'browse' }); go('upload'); }}><Icon.upload /> Try it with yours</button>}
                 </div>
               </div>
             </section>
@@ -150,6 +153,7 @@ export function Browse() {
           {stats.totals.titles < 4 && (
             <p className="serif empty-note">A short season. Every great series starts somewhere.</p>
           )}
+          <div className="browse-nudge"><SampleNudge where="browse" compact /></div>
           <div className="rows">
             {rows.map((r) => (
               <RowView key={r.id} row={r} s={stats} onOpen={setOpen} />
@@ -159,7 +163,8 @@ export function Browse() {
       )}
       <nav className="tabbar" aria-label="Sections">
         <button onClick={() => go('story', { storyAt: 'persona' })}><span className="micro">Persona</span></button>
-        <button onClick={() => go('share')}><span className="micro">Share</span></button>
+        <button onClick={() => go('upload')}><span className="micro">New file</span></button>
+        {!store.isSample && <button onClick={() => go('share')}><span className="micro">Share</span></button>}
         <button onClick={() => setMenuOpen(true)}><span className="micro">More</span></button>
       </nav>
       <Footer />
@@ -253,7 +258,7 @@ function Card({ t, s, onOpen, rank, progress }: { t: TitleStat; s: Stats; onOpen
 }
 
 function Detail({ t, s, onClose }: { t: TitleStat; s: Stats; onClose: () => void }) {
-  const { enrich, go } = useStore();
+  const { enrich, go, isSample } = useStore();
   const e = enrich[t.key];
   const seasons = useMemo(() => {
     const m = new Map<string, typeof t.list>();
@@ -328,7 +333,7 @@ function Detail({ t, s, onClose }: { t: TitleStat; s: Stats; onClose: () => void
               );
             })}
           </ol>
-          <div className="row" style={{ marginTop: 24 }}>
+          {!isSample && <div className="row" style={{ marginTop: 24 }}>
             <button
               className="btn primary"
               onClick={() => {
@@ -338,7 +343,7 @@ function Detail({ t, s, onClose }: { t: TitleStat; s: Stats; onClose: () => void
             >
               <Icon.share /> Share this show
             </button>
-          </div>
+          </div>}
         </div>
       </div>
     </div>,

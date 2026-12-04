@@ -9,9 +9,9 @@ All audio in Binge Tape is real recorded sound, stored in `public/sounds/` and l
 | `music-setup.mp3` | "Digital Clouds" | [Mixkit](https://mixkit.co/free-stock-music/) | Mixkit Stock Music Free License (no attribution required) | Chapter one |
 | `music-binge.mp3` | "Funkee Monkeee" | [Mixkit](https://mixkit.co/free-stock-music/) | Mixkit Stock Music Free License | Chapter two |
 | `music-reveal.mp3` | "Phoenix" (section from 3:15) | [Scott Buckley](https://www.scottbuckley.com.au) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (attribution required) | Chapter three (reveals) |
-| `music-credits.mp3` | "In This Moment" | [Scott Buckley](https://www.scottbuckley.com.au) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (attribution required) | End credits |
+| `music-credits.mp3` | ["Slow Pop"](https://mixkit.co/free-stock-music/instrument/acoustic-guitar/) (Mixkit #351) | Arulo, via [Mixkit](https://mixkit.co/free-stock-music/) | Mixkit Stock Music Free License (attribution not required, credited anyway) | End credits, post-credits scene and finale |
 
-Each track is trimmed to about 96 seconds with fades and loudness-normalised. The Scott Buckley credit is also shown in the site footer. Keep it there.
+Each track is trimmed to about 96 seconds with fades and loudness-normalised. The Scott Buckley credit (required by CC BY) and the Arulo credit are also shown in the site footer. Keep them there.
 
 ## Genre scores
 
@@ -30,7 +30,7 @@ Chapters One, Two and Three are scored with the viewer's top three genres (Chapt
 
 ## Genre intros
 
-The intro plays the orchestra hit (`sting.mp3`) only. These genre stings are kept in `public/sounds/` but are not used at the moment. Each is a Mixkit sound effect (free licence, no attribution), trimmed so its peak lands on the intro's flash at 1.4 seconds, the same moment as the orchestra hit.
+The intro now plays a short synthesised sound (a tape click and one low bloom, `logo` in `src/audio/sound.ts`), so `sting.mp3` is no longer used there. These genre stings are kept in `public/sounds/` but are not used at the moment. Each is a Mixkit sound effect (free licence, no attribution), trimmed so its peak lands on the intro's flash at 1.4 seconds, the same moment as the orchestra hit.
 
 | File | Mixkit sound |
 | --- | --- |

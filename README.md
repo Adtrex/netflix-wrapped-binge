@@ -50,6 +50,7 @@ To see how many people use your deployment, Binge Tape can send anonymous, cooki
 | `story_started` / `story_finished` | the story opened / reached the finale | none |
 | `poster_downloaded` / `poster_shared` / `poster_copied` | a share card left the app | `card` (design name), `format` |
 | `tip_clicked` | someone clicked a tip button | `where` (finale, share, footer, browse) |
+| `sample_cta` | someone on the sample clicked "Try it with yours" | `where` (story, browse) |
 
 No names, titles, dates or viewing history are ever sent, and browsers with Do Not Track switched on are not counted. The code is in `src/lib/analytics.ts`. To self-host Umami instead, also set `VITE_UMAMI_SRC` to your instance's `script.js` URL.
 

@@ -15,7 +15,8 @@ export type Event =
   | 'poster_downloaded'
   | 'poster_shared'
   | 'poster_copied'
-  | 'tip_clicked';
+  | 'tip_clicked'
+  | 'sample_cta'; // someone on sample data clicked "try yours"
 
 const ID = (import.meta.env.VITE_UMAMI_WEBSITE_ID as string | undefined)?.trim();
 const SRC = (import.meta.env.VITE_UMAMI_SRC as string | undefined)?.trim() || 'https://cloud.umami.is/script.js';

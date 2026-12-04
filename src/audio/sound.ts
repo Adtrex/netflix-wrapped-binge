@@ -6,7 +6,7 @@
  */
 
 export type Sfx =
-  | 'click' | 'drop' | 'confirm' | 'sting' | 'tapestop' | 'whoosh' | 'tick' | 'ding' | 'tom' | 'impact'
+  | 'click' | 'drop' | 'confirm' | 'sting' | 'logo' | 'tapestop' | 'whoosh' | 'tick' | 'ding' | 'tom' | 'impact'
   | 'pop' | 'rimshot' | 'stamp' | 'blip' | 'arp' | 'buzz' | 'riser' | 'shutter' | 'mystery' | 'sparkle' | 'crickets';
 export type Act = 'setup' | 'binge' | 'reveal' | 'credits' | null;
 
@@ -20,6 +20,7 @@ const CAPTIONS: Partial<Record<Sfx, string>> = {
   mystery: '[mysterious sting]',
   pop: '[gentle notification pop]',
   crickets: '[a single cricket chirps]',
+  logo: '[a tape clicks in, then a low hum]',
   sparkle: '[sparkles, for no reason]',
   shutter: '[camera shutter]',
 };
@@ -316,6 +317,18 @@ class SoundEngine {
       case 'whoosh':
         this.noiseBurst(t, 0.4, 0.12 * v, 'bandpass', 400, 3500, 2, out, 0.12);
         break;
+      case 'logo': {
+        // the intro: a cassette clicking shut, then one warm low bloom. Deliberately a single hit,
+        // nothing like Netflix's two-note "ta-dum" (a registered sound mark)
+        this.noiseBurst(t, 0.03, 0.2 * v, 'bandpass', 2600, 1800, 4, out);
+        this.osc('square', 900, t + 0.035, 0.001, 0.03 * v, 0.03, out);
+        this.noiseBurst(t + 0.06, 0.04, 0.14 * v, 'bandpass', 1400, 900, 3, out);
+        const o = this.osc('sine', 98, t + 0.16, 0.01, 0.55 * v, 1.6, out, 0.35);
+        o.frequency.exponentialRampToValueAtTime(49, t + 0.5);
+        [49, 73.4, 98, 146.8].forEach((f, i) => this.osc('sine', f, t + 0.2, 0.5, (0.1 - i * 0.02) * v, 2.8, out, 0.6));
+        this.duck(3, 0);
+        break;
+      }
       case 'tom': {
         const p = opts.pitch ?? 0;
         const o = this.osc('sine', 110 * Math.pow(2, p / 12), t, 0.003, 0.5 * v, 0.35, out, 0.3);

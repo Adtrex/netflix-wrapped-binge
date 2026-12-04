@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useStore, possessive, type Screen } from '../lib/store';
 import { FitText, Poster, Toggle } from './ui';
 import type { EpisodeId } from '../engine/types';
-import { analyticsOn } from '../lib/analytics';
+import { analyticsOn, track } from '../lib/analytics';
 import { openTip, tipsOn } from '../lib/support';
 
 /** The developer credit shown in the footer and the menu. Leave a link empty to hide it. */
@@ -24,6 +24,31 @@ function MadeBy() {
       ))}
       {tipsOn && <button type="button" className="made-tip" onClick={() => openTip('footer')}>🍿 Fund my next binge</button>}
     </span>
+  );
+}
+
+/** A small "Sample data" tag, so a made-up recap is never mistaken for a real one. */
+export function SampleTag({ className = '' }: { className?: string }) {
+  const { isSample } = useStore();
+  if (!isSample) return null;
+  return <span className={`sample-tag micro ${className}`} title="You're viewing a made-up sample household, not your own history">Sample<span className="sample-tag-more">data</span></span>;
+}
+
+/** Shown to people who tried the sample: nudges them to load their own file. */
+export function SampleNudge({ where, compact }: { where: 'browse'; compact?: boolean }) {
+  const { isSample, go } = useStore();
+  if (!isSample) return null;
+  return (
+    <div className={`sample-nudge no-tap ${compact ? 'compact' : ''}`}>
+      <div className="sn-copy">
+        <p className="sn-title">This is a sample recap</p>
+        <p className="sn-body">See your own year in a couple of minutes. Your file never leaves your device.</p>
+      </div>
+      <div className="sn-btns">
+        <button className="btn light" onClick={() => { track('sample_cta', { where }); go('upload'); }}>Try it with yours</button>
+        <button className="sn-link" onClick={() => go('guide')}>How to get your file</button>
+      </div>
+    </div>
   );
 }
 
@@ -57,6 +82,7 @@ export function Nav({ solid }: { solid?: boolean }) {
       <button className="brand-logo" onClick={() => go(hasRecap ? 'browse' : 'landing')} aria-label="Binge Tape home">
         BINGE TAPE
       </button>
+      <SampleTag />
       {hasRecap ? (
         <button className="micro nav-link hide-phone" onClick={() => go('billboard')}>
           {possessive(who)} {stats!.year}
@@ -109,7 +135,7 @@ export function Menu() {
         { label: 'Your top 10', screen: 'story', at: 'top10' },
         { label: 'Browse your year', screen: 'browse' },
         { label: 'Your persona', screen: 'story', at: 'persona' },
-        { label: 'Share', screen: 'share' },
+        { label: 'Share', screen: 'share', needs: !s.isSample },
         { label: 'Switch season', screen: 'seasons', needs: (data?.years.length ?? 0) > 1 },
         { label: 'Start over', screen: 'upload' },
       ] as Item[]).filter((i) => i.needs !== false)
@@ -197,7 +223,7 @@ export function Footer() {
         when enabled. This product uses the TMDB API but is not endorsed or certified by TMDB.
       </span>
       <span>
-        Music: “Phoenix” and “In This Moment” by Scott Buckley (
+        Music: “Slow Pop” by Arulo, via <a href="https://mixkit.co/free-stock-music/" target="_blank" rel="noreferrer">Mixkit</a>. “Phoenix” by Scott Buckley (
         <a href="https://www.scottbuckley.com.au" target="_blank" rel="noreferrer">scottbuckley.com.au</a>), licensed under{' '}
         <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. Additional music and sound effects from{' '}
         <a href="https://mixkit.co" target="_blank" rel="noreferrer">Mixkit</a>.

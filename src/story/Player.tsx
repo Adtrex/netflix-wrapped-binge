@@ -4,6 +4,8 @@ import { sound } from '../audio/sound';
 import { track } from '../lib/analytics';
 import { useWakeLock } from '../lib/wakeLock';
 import { Icon } from '../components/ui';
+import { SampleTag } from '../components/chrome';
+import { track as trackEv } from '../lib/analytics';
 import { META, CHAPTER_OF } from './meta';
 import { EPISODES, type SlideApi } from './episodes';
 import type { EpisodeId } from '../engine/types';
@@ -37,10 +39,16 @@ export function Player() {
     sound.play('whoosh', { vol: 0.6 });
     setIdx((i) => Math.min(list.length - 1, i + 1));
   }, [idx, list.length]);
+  // Back skips chapter / next-episode cards: they auto-play forward after a few seconds,
+  // which would land you right back on the slide you just left
   const prev = useCallback(() => {
     sound.play('whoosh', { vol: 0.4 });
-    setIdx((i) => Math.max(0, i - 1));
-  }, []);
+    setIdx((i) => {
+      let j = i - 1;
+      while (j > 0 && META[list[j] as EpisodeId]?.structural) j--;
+      return Math.max(0, j);
+    });
+  }, [list]);
   const exit = useCallback(() => {
     sound.music(null);
     go('browse');
@@ -195,7 +203,7 @@ export function Player() {
 
   return (
     <main
-      className={`player ${paused || held ? 'is-paused' : ''} ${drag ? 'dragging' : ''}`}
+      className={`player ${paused || held ? 'is-paused' : ''} ${drag ? 'dragging' : ''} ${store.isSample ? 'sample' : ''}`}
       onPointerDown={onDown}
       onPointerMove={onMove}
       onPointerUp={onUp}
@@ -208,6 +216,18 @@ export function Player() {
           <Slide s={stats} store={store} api={api} who={who} nextTeaser={nextId ? META[nextId].teaser?.(stats) : undefined} nextTitle={nextId ? META[nextId].title : undefined} nextNum={epNum + 1} />
         </div>
       </div>
+
+      {store.isSample && (
+        <div className="sample-bar no-tap">
+          <span className="micro">You're watching a sample</span>
+          <button
+            className="btn light"
+            onClick={() => { trackEv('sample_cta', { where: 'story' }); store.go('upload'); }}
+          >
+            Skip &amp; try yours
+          </button>
+        </div>
+      )}
 
       <div className="chrome-top">
         <div className="progress" aria-hidden="true">
@@ -223,6 +243,7 @@ export function Player() {
             {chapter}
             {epNum > 0 && !meta.structural ? ` · E${epNum} “${meta.title}”` : ''}
           </p>
+          <SampleTag className="in-player" />
           <span className="spacer" />
           <button className="micro ctl" onClick={() => setPaused((p) => !p)} aria-pressed={paused}>
             <span className="hide-phone">{paused ? 'PLAY' : 'PAUSE'}</span>

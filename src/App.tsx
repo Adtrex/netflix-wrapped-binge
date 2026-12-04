@@ -14,7 +14,11 @@ import { sound } from './audio/sound';
 import { genreFamilies } from './audio/genreMusic';
 
 function Screens() {
-  const { screen, data, go, settings, stats, enrich } = useStore();
+  const { screen, data, go, settings, stats, enrich, isSample } = useStore();
+  // sample recaps aren't shareable: anyone who lands on Share with the sample goes to Browse
+  useEffect(() => {
+    if (screen === 'share' && isSample) go('browse');
+  }, [screen, isSample, go]);
   // Screens that need a parsed file fall back to landing
   useEffect(() => {
     if (!data && ['who', 'seasons', 'intro', 'billboard', 'story', 'browse', 'share'].includes(screen)) go('landing');
@@ -44,7 +48,7 @@ function Screens() {
         {screen === 'intro' && <Intro />}
         {screen === 'story' && <Player />}
         {screen === 'browse' && <Browse />}
-        {screen === 'share' && <Share />}
+        {screen === 'share' && !isSample && <Share />}
       </div>
       <Menu />
       <div className="grain" aria-hidden="true" />

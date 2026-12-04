@@ -44,7 +44,7 @@ export const META: Record<EpisodeId, EpMeta> = {
     teaser: (s) => `In which you watch ${s.biggestDay?.topShowPlays} episodes in one day.`,
   },
   afterdark: {
-    title: 'After Dark', ms: 9500, act: 'binge', world: '#0f1626',
+    title: 'After Dark', ms: 9500, act: 'binge', world: '#141414',
     summary: (s) => {
       const h = s.byHour!.indexOf(Math.max(...s.byHour!));
       return `Your peak viewing hour is ${h}:00.`;
@@ -78,7 +78,7 @@ export const META: Record<EpisodeId, EpMeta> = {
     teaser: (s) => `In which you show up ${s.streak.length} days straight.`,
   },
   devices: {
-    title: 'Where You Watched', ms: 8500, act: 'binge', world: 'linear-gradient(160deg,#001a14,#00382a)',
+    title: 'Where You Watched', ms: 8500, act: 'binge', world: '#141414',
     summary: (s) => s.devices!.map((d) => `${d.name} ${Math.round(d.share * 100)}%`).join(', '),
     teaser: () => 'In which we find out where you were lying down.',
   },

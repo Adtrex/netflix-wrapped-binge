@@ -387,13 +387,14 @@ function StillWatching(p: SlideProps) {
   );
 }
 
-/* ── E6 After Dark: tonight's TV listings ───────────────────── */
+/* ── E6 After Dark: viewing by hour, peak in red ────────────── */
 function AfterDark(p: SlideProps) {
   const h = p.s.byHour!;
   const max = Math.max(...h);
   const peak = h.indexOf(max);
   const step = useStep([1900, 2900]);
-  useCues([[300, () => sound.play('crickets')], [1900, () => sound.play('click', { vol: 1 })]]);
+  // bars rise on a soft arpeggio; the peak lights up red with a pop
+  useCues([[300, () => sound.play('arp')], [1900, () => sound.play('pop')]]);
   const lines: Record<string, string> = {
     late: 'Sleep is a suggestion.',
     night: 'Prime time, your time.',
@@ -401,31 +402,33 @@ function AfterDark(p: SlideProps) {
     morning: 'Breakfast and a cliffhanger.',
   };
   const mood = peak >= 23 || peak < 5 ? 'late' : peak >= 18 ? 'night' : peak >= 11 ? 'day' : 'morning';
-  // a 10-hour listings window that always contains the peak, evenings first when possible
-  let start = mood === 'late' || mood === 'night' ? 18 : (peak - 4 + 24) % 24;
-  if ((peak - start + 24) % 24 > 9) start = (peak - 9 + 24) % 24;
-  const rows = Array.from({ length: 10 }, (_, i) => (start + i) % 24);
-  const total = h.reduce((a, v) => a + v, 0) || 1;
+  const night = p.s.nightShare ?? 0;
+  const nightLine = night < 0.01
+    ? 'Almost nothing after 11pm. Early nights, apparently.'
+    : `${pct(night)} of your viewing happened between 11pm and 4am.`;
   return (
     <div className="slide afterdark">
       <div className="ad-grid">
         <div className="ad-copy">
-          <p className="micro fade-up">After dark</p>
-          <h2 className="xl fade-up" style={d(150)}>Peak hour: {fmtClock(peak)}.</h2>
-          {step >= 2 && <p className="l fade-up">{lines[mood]}</p>}
-          {step >= 2 && <p className="ad-foot fade-up" style={d(250)}>{pct(p.s.nightShare ?? 0)} of your viewing happened between 11pm and 4am.</p>}
+          <p className="ad-kicker fade-up">After Dark</p>
+          <h2 className="xl fade-up" style={d(150)}>Peak hour: <span className="ad-peak">{fmtClock(peak)}</span></h2>
+          {step >= 2 && <p className="l ad-line fade-up">{lines[mood]}</p>}
+          {step >= 2 && <p className="ad-foot fade-up" style={d(250)}>{nightLine}</p>}
         </div>
-        <div className="listings" role="img" aria-label={`Viewing by hour; peak at ${fmtClock(peak)}`}>
-          <div className="lst-head"><span>Tonight on your TV</span><span>Plays</span></div>
-          {rows.map((hr, i) => (
-            <div key={hr} className={`lst-row ${hr === peak && step >= 1 ? 'on' : ''}`} style={{ '--w': h[hr] / (max || 1), '--d': `${250 + i * 90}ms` } as CSSProperties}>
-              <span className="lst-time">{fmtClock(hr)}</span>
-              <span className="lst-bar"><i /></span>
-              <span className="lst-n">{fmtInt(h[hr])}</span>
-              {hr === peak && step >= 1 && <span className="lst-tag">Your prime time</span>}
-            </div>
-          ))}
-          <div className="lst-foot">{pct(rows.reduce((a, hr) => a + h[hr], 0) / total)} of your year happened in these ten hours</div>
+        <div className="ad-chart" role="img" aria-label={`Viewing by hour of the day; peak at ${fmtClock(peak)} with ${fmtInt(max)} plays`}>
+          <div className="ad-chart-head">
+            <span>Your viewing by hour</span>
+            <span>{fmtInt(max)} plays at peak</span>
+          </div>
+          <div className="ad-bars">
+            {h.map((v, hr) => (
+              <div key={hr} className={`ad-bar ${hr === peak && step >= 1 ? 'on' : ''}`} style={{ '--h': v / (max || 1), '--d': `${200 + hr * 30}ms` } as CSSProperties}>
+                {hr === peak && step >= 1 && <span className={`ad-pin ${hr < 2 ? 'start' : hr > 21 ? 'end' : ''}`}>{fmtClock(hr)}</span>}
+                <i />
+              </div>
+            ))}
+          </div>
+          <div className="ad-axis" aria-hidden="true"><span>12am</span><span>6am</span><span>12pm</span><span>6pm</span><span>12am</span></div>
         </div>
       </div>
     </div>
@@ -599,20 +602,18 @@ function Devices(p: SlideProps) {
   };
   return (
     <div className="slide devices">
-      <p className="micro">Where you watched</p>
-      <div className="dev-row">
+      <p className="ad-kicker fade-up">Where you watched</p>
+      <h2 className="xl fade-up" style={d(150)}>{pct(win.share)} on your <span className="ad-peak">{win.name.toLowerCase()}</span>.</h2>
+      {step >= 1 && <p className="l ad-line fade-up">{quip[win.name]}</p>}
+      <div className="dv-who">
         {list.map((dv, i) => (
-          <div key={dv.name} className={`dev ${i === 0 && step >= 1 ? 'win' : ''}`}>
-            <div className="dev-icon" style={{ '--fill': dv.share, animationDelay: `${300 + i * 200}ms` } as CSSProperties}>
-              <span className="dev-liquid" />
-              {deviceIcon(dv.name, 72)}
-            </div>
-            <span className="l tabular"><CountUp to={dv.share * 100} delay={300 + i * 200} format={(x) => `${Math.round(x)}%`} /></span>
-            <span className="micro">{dv.name}</span>
+          <div key={dv.name} className={`dv-prof ${i === 0 && step >= 1 ? 'win' : ''}`} style={{ '--d': `${300 + i * 140}ms` } as CSSProperties}>
+            <span className={`dv-tile t${i}`}>{deviceIcon(dv.name, 40)}</span>
+            <span className="dv-name">{dv.name}</span>
+            <span className="dv-pct tabular"><CountUp to={dv.share * 100} delay={300 + i * 140} format={(x) => `${Math.round(x)}%`} /></span>
           </div>
         ))}
       </div>
-      {step >= 1 && <h2 className="l fade-up">{pct(win.share)} on your {win.name.toLowerCase()}. {quip[win.name]}</h2>}
     </div>
   );
 }
@@ -1088,7 +1089,9 @@ function Finale(p: SlideProps) {
       <p className="micro fade-up">That’s a wrap</p>
       <h2 className="xl"><Words text={`${possessive(p.who)} ${p.s.year}`} /></h2>
       <div className="row finale-actions fade-up no-tap" style={d(400)}>
-        <button className="btn light" onClick={() => p.store.go('share')}><Icon.share /> Share your year</button>
+        {p.store.isSample
+          ? <button className="btn light" onClick={() => p.store.go('upload')}><Icon.play /> Try it with yours</button>
+          : <button className="btn light" onClick={() => p.store.go('share')}><Icon.share /> Share your year</button>}
         <button className="btn" onClick={() => p.store.go('browse')}><Icon.info /> Browse your year</button>
         <button className="btn" onClick={() => p.api.restart()}><Icon.replay /> Watch again</button>
       </div>
