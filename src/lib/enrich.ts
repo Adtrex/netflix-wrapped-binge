@@ -8,6 +8,7 @@ export const img = (path: string | undefined, size: 'w92' | 'w185' | 'w342' | 'w
 const CACHE_KEY = 'enrich-cache-v1';
 type Cache = Record<string, { v: Enrichment | null; t: number }>;
 const MAX_AGE = 1000 * 60 * 60 * 24 * 30; // re-check after 30 days
+const MISS_AGE = 1000 * 60 * 60 * 24; // "not found" answers are re-checked after a day
 
 let available: Promise<boolean> | null = null;
 export function enrichAvailable(): Promise<boolean> {
@@ -46,13 +47,15 @@ export async function enrich(data: ParseResult, onUpdate: (m: Record<string, Enr
   const missing: Want[] = [];
   for (const w of want) {
     const c = cache[w.key];
-    if (c && now - c.t < MAX_AGE) {
+    if (c && now - c.t < (c.v ? MAX_AGE : MISS_AGE)) {
       if (c.v) out[w.key] = c.v;
     } else missing.push(w);
   }
   if (Object.keys(out).length) onUpdate({ ...out });
   const BATCH = 40;
-  for (let i = 0; i < missing.length && i < 600; i += BATCH) {
+  // every title, least-watched included: the "cancelled after one episode" row is made of them
+  let fails = 0;
+  for (let i = 0; i < missing.length && i < 3000; i += BATCH) {
     if (signal?.aborted) break;
     const batch = missing.slice(i, i + BATCH);
     try {
@@ -67,7 +70,11 @@ export async function enrich(data: ParseResult, onUpdate: (m: Record<string, Enr
         i -= BATCH;
         continue;
       }
-      if (!res.ok) break;
+      if (!res.ok) {
+        // one bad batch (a timeout, say) shouldn't stop the rest; give up only if the server keeps failing
+        if (++fails >= 3) break;
+        continue;
+      }
       const { results } = (await res.json()) as { results: Record<string, Enrichment | null> };
       for (const [k, v] of Object.entries(results)) {
         cache[k] = { v, t: now };
@@ -76,7 +83,7 @@ export async function enrich(data: ParseResult, onUpdate: (m: Record<string, Enr
       onUpdate({ ...out });
       idbSet(CACHE_KEY, cache);
     } catch {
-      break;
+      if (signal?.aborted || ++fails >= 3) break;
     }
   }
   return true;

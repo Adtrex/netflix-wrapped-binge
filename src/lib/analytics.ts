@@ -24,6 +24,9 @@ export const analyticsOn = Boolean(ID);
 
 export function initAnalytics() {
   if (!ID || typeof document === 'undefined') return;
+  // never count local testing (localhost / LAN); any deployed address (vercel.app or your domain) counts
+  const h = location.hostname;
+  if (h === 'localhost' || h === '127.0.0.1' || h === '[::1]' || h.endsWith('.local') || /^(10|192\.168|172\.(1[6-9]|2\d|3[01]))\./.test(h)) return;
   const s = document.createElement('script');
   s.defer = true;
   s.src = SRC;

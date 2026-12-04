@@ -471,3 +471,9 @@ body { font-size: clamp(15px, 1.05vw, 19px); line-height: 1.45; }
   .share { padding-bottom: calc(170px + var(--safe-b)); }
 }
 
+
+/* Phones: a quick zoom as you press a card (the hover zoom's touch equivalent), then the details open */
+@media (hover: none) {
+  .card-btn { transition: transform 160ms var(--ease-out); }
+  .card-btn:active { transform: scale(1.05); }
+}

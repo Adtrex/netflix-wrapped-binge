@@ -51,7 +51,10 @@ Sitemap: ${site}/sitemap.xml
     name: 'binge-tape-seo',
     configResolved(c) {
       const env = loadEnv(c.mode, process.cwd(), '');
-      site = (env.VITE_SITE_URL || site).replace(/\/+$/, '');
+      // VITE_SITE_URL wins; otherwise on Vercel use the project's production domain (your custom domain once
+      // attached, else the .vercel.app address), so nothing needs changing when the domain goes live
+      const vercel = env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${env.VERCEL_PROJECT_PRODUCTION_URL}` : '';
+      site = (env.VITE_SITE_URL || vercel || site).replace(/\/+$/, '');
     },
     transformIndexHtml: (html) => html.replaceAll('__SITE_URL__', site),
     configureServer(server) {

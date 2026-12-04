@@ -120,7 +120,8 @@ async function pool<T, R>(items: T[], n: number, fn: (t: T) => Promise<R>): Prom
     Array.from({ length: Math.min(n, items.length) }, async () => {
       while (i < items.length) {
         const idx = i++;
-        out[idx] = await fn(items[idx]).catch(() => null as R);
+        // a failed lookup is undefined (left out of the reply) so the client retries it later; null means "not on TMDB"
+        out[idx] = await fn(items[idx]).catch(() => undefined as R);
       }
     }),
   );

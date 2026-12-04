@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { createPortal } from 'react-dom';
 import { possessive, useStore } from '../lib/store';
 import type { Stats, TitleStat } from '../engine/types';
 import { fmtDate, fmtHours, fmtInt, fmtTime, MONTHS } from '../engine/format';
@@ -197,26 +198,14 @@ function Card({ t, s, onOpen, rank, progress }: { t: TitleStat; s: Stats; onOpen
   const e = enrich[t.key];
   const [hover, setHover] = useState(false);
   const timer = useRef<number | null>(null);
-  // Touch: no hover on phones, so the first tap zooms the card + shows the preview, the second opens it
-  const pointer = useRef<string>('mouse');
-  useEffect(() => {
-    if (!hover) return;
-    const others = (ev: Event) => (ev as CustomEvent<string>).detail !== t.key && setHover(false);
-    const scrolled = () => pointer.current === 'touch' && setHover(false);
-    window.addEventListener('card-focus', others);
-    window.addEventListener('scroll', scrolled, { passive: true });
-    return () => {
-      window.removeEventListener('card-focus', others);
-      window.removeEventListener('scroll', scrolled);
-    };
-  }, [hover, t.key]);
   const total = e?.episodes && e.confidence >= 0.6 ? e.episodes : null;
   const prog = total ? Math.min(1, t.episodes / total) : Math.min(0.92, 0.2 + t.episodes / (t.episodes + 6));
   return (
     <div
       className={`card ${rank ? 'ranked' : ''} ${hover ? 'hover' : ''}`}
-      onMouseEnter={() => (timer.current = window.setTimeout(() => setHover(true), 300))}
-      onMouseLeave={() => {
+      // hover preview is for real mice only; on phones a tap goes straight to the details
+      onPointerEnter={(ev) => { if (ev.pointerType === 'mouse') timer.current = window.setTimeout(() => setHover(true), 300); }}
+      onPointerLeave={() => {
         if (timer.current) clearTimeout(timer.current);
         setHover(false);
       }}
@@ -224,15 +213,7 @@ function Card({ t, s, onOpen, rank, progress }: { t: TitleStat; s: Stats; onOpen
       {rank && <span className="card-rank outline-num" aria-hidden="true">{rank}</span>}
       <button
         className="card-btn"
-        onPointerDown={(ev) => (pointer.current = ev.pointerType)}
-        onClick={() => {
-          if (pointer.current === 'touch' && !hover) {
-            window.dispatchEvent(new CustomEvent('card-focus', { detail: t.key }));
-            setHover(true);
-            return;
-          }
-          onOpen(t);
-        }}
+        onClick={() => onOpen(t)}
         aria-label={`${t.name}, ${t.plays} plays. Open details`}>
         {rank ? (
           <Poster name={t.name} k={t.key} en={e} size="w342" />
@@ -296,7 +277,8 @@ function Detail({ t, s, onClose }: { t: TitleStat; s: Stats; onClose: () => void
   const dates = t.list.map((p) => dayNum(p.date));
   let gap = 0;
   for (let i = 1; i < dates.length; i++) gap = Math.max(gap, dates[i] - dates[i - 1]);
-  return (
+  // portal to <body>: the page wrapper is its own stacking context, which would put the header on top
+  return createPortal(
     <div className="modal-back" onClick={onClose}>
       <div className="modal" role="dialog" aria-modal="true" aria-label={t.name} tabIndex={-1} ref={panel} onClick={(ev) => ev.stopPropagation()}>
         <button className="modal-close micro nav-link active" onClick={onClose}>CLOSE</button>
@@ -356,7 +338,8 @@ function Detail({ t, s, onClose }: { t: TitleStat; s: Stats; onClose: () => void
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
