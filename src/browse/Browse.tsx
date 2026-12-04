@@ -7,6 +7,7 @@ import { dayNum } from '../engine/stats';
 import { Icon, Poster } from '../components/ui';
 import { Footer } from '../components/chrome';
 import { img } from '../lib/enrich';
+import { openTip, tipsOn } from '../lib/support';
 
 interface Row { id: string; title: string; items: TitleStat[]; kind?: 'top10' | 'progress' }
 
@@ -139,6 +140,10 @@ export function Browse() {
                   <button className="btn light" onClick={() => go('story')}><Icon.play /> Play your story</button>
                   <button className="btn" onClick={() => setOpen(hero)}><Icon.info /> More info</button>
                 </div>
+                <div className="row bh-extra">
+                  <button className="btn outline" onClick={() => go('share')}><Icon.share /> Share</button>
+                  {tipsOn && <button className="btn outline" onClick={() => openTip('browse')}>🍿 Fund my next binge</button>}
+                </div>
               </div>
             </section>
           )}
@@ -153,8 +158,6 @@ export function Browse() {
         </>
       )}
       <nav className="tabbar" aria-label="Sections">
-        <button onClick={() => scrollTo({ top: 0 })}><span className="micro">Home</span></button>
-        <button onClick={() => go('story', { storyAt: 'top10' })}><span className="micro">Top 10</span></button>
         <button onClick={() => go('story', { storyAt: 'persona' })}><span className="micro">Persona</span></button>
         <button onClick={() => go('share')}><span className="micro">Share</span></button>
         <button onClick={() => setMenuOpen(true)}><span className="micro">More</span></button>

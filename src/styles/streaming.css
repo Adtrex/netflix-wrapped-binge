@@ -235,7 +235,8 @@ body { font-size: clamp(15px, 1.05vw, 19px); line-height: 1.45; }
 
 /* "Are you still watching?" — centre with `translate` so the fadeUp animation (which animates
  * `transform`) can't wipe out the centring. Applies on all sizes. */
-.aysw { transform: none; translate: -50% -50%; }
+/* centred with margin:auto, not `translate`, which older phone browsers (e.g. Samsung Internet) ignore */
+.slide.still > .aysw { transform: none; inset: 0; margin: auto; height: fit-content; }
 .still.break .aysw { animation: shatter2 700ms var(--ease-in) forwards; }
 @keyframes shatter2 { 20%, 40% { transform: translateX(2%) rotate(1deg); } 30% { transform: translateX(-2%) rotate(-1deg); } 100% { transform: translateY(90%) rotate(8deg); opacity: 0; } }
 
@@ -476,4 +477,13 @@ body { font-size: clamp(15px, 1.05vw, 19px); line-height: 1.45; }
 @media (hover: none) {
   .card-btn { transition: transform 160ms var(--ease-out); }
   .card-btn:active { transform: scale(1.05); }
+}
+
+/* Browse hero: Share and the tip link sit under the main buttons */
+.bh-copy .bh-extra { margin-top: 10px; }
+.bh-extra .btn { min-height: 40px; font-size: 15px; }
+@media (max-width: 699px) {
+  .bh-copy .row { flex-wrap: nowrap; }
+  .bh-copy .row .btn { flex: 1 1 0; min-width: 0; padding-inline: 12px; white-space: nowrap; }
+  .bh-extra .btn { font-size: 14px; }
 }

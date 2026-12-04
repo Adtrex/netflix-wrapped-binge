@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties }
 import { useStore } from '../lib/store';
 import { sound } from '../audio/sound';
 import { track } from '../lib/analytics';
+import { useWakeLock } from '../lib/wakeLock';
 import { Icon } from '../components/ui';
 import { META, CHAPTER_OF } from './meta';
 import { EPISODES, type SlideApi } from './episodes';
@@ -61,6 +62,8 @@ export function Player() {
   // anonymous usage counts: started, and reached the finale
   const finished = useRef(false);
   useEffect(() => track('story_started'), []);
+  // keep the screen on while the story plays; pausing lets the phone sleep again
+  useWakeLock(!paused);
   useEffect(() => {
     if (id === 'finale' && !finished.current) {
       finished.current = true;

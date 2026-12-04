@@ -295,7 +295,7 @@
 @keyframes labPulse { 50% { filter: grayscale(.2) brightness(.95); transform: scale(1.04); } }
 .gn-scan { position: absolute; top: 0; bottom: 0; width: 22%; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--gc) 35%, transparent), transparent); mix-blend-mode: screen; animation: scan 1.3s linear infinite; }
 @keyframes scan { from { left: -25%; } to { left: 100%; } }
-.gn-readout { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px 18px; width: min(460px, 86%); padding: 18px 22px; background: rgba(10,10,10,.82); border: 1px solid rgba(255,255,255,.14); border-radius: 10px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.gn-readout { position: absolute; inset: 0; margin: auto; height: fit-content; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px 18px; width: min(460px, 86%); padding: 18px 22px; background: rgba(10,10,10,.82); border: 1px solid rgba(255,255,255,.14); border-radius: 10px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .gn-flick { grid-column: 1 / -1; font-weight: 800; font-size: clamp(22px, 2.4vw, 34px); color: var(--gc); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .gn-meter { height: 6px; background: rgba(255,255,255,.12); border-radius: 3px; overflow: hidden; }
 .gn-meter i { display: block; height: 100%; background: var(--gc); transition: width 70ms linear; }
@@ -374,7 +374,7 @@
 .credit .names { display: flex; flex-direction: column; gap: 4px; color: var(--white); }
 .credits-pip { position: absolute; right: var(--m); bottom: calc(80px + var(--safe-b)); width: min(260px, 32vw); opacity: .85; }
 .credit-btns { position: absolute; left: var(--m); bottom: calc(24px + var(--safe-b)); display: flex; gap: 20px; align-items: center; z-index: 5; }
-.ff { position: absolute; top: 50%; left: 50%; translate: -50% -50%; color: var(--white); font-size: 20px; }
+.ff { position: absolute; inset: 0; margin: auto; width: fit-content; height: fit-content; color: var(--white); font-size: 20px; }
 
 /* ── Post-credits ────────────────────────────────────────── */
 .postcredits .flicker { animation: flicker 900ms steps(1) both; max-width: 1000px; }
