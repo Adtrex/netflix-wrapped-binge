@@ -80,7 +80,7 @@ class SoundEngine {
     this.sfxBus = ctx.createGain();
     this.sfxBus.gain.value = this.sfxVol;
     this.musicBus = ctx.createGain();
-    this.musicBus.gain.value = this.musicVol * 0.5;
+    this.musicBus.gain.value = this.musicVol * 0.65;
     this.sfxBus.connect(this.master);
     this.musicBus.connect(this.master);
     // generated impulse response for a soft hall
@@ -122,7 +122,7 @@ class SoundEngine {
     localStorage.setItem('binged:music', String(music));
     localStorage.setItem('binged:sfx', String(sfx));
     if (this.ctx) {
-      this.musicBus.gain.setTargetAtTime(music * 0.5, this.ctx.currentTime, 0.1);
+      this.musicBus.gain.setTargetAtTime(music * 0.65, this.ctx.currentTime, 0.1);
       this.sfxBus.gain.setTargetAtTime(sfx, this.ctx.currentTime, 0.1);
     }
   }
@@ -413,8 +413,8 @@ class SoundEngine {
     const g = this.musicBus.gain;
     const t = this.ctx.currentTime;
     g.cancelScheduledValues(t);
-    g.setTargetAtTime(this.musicVol * 0.5 * to, t, 0.05);
-    g.setTargetAtTime(this.musicVol * 0.5, t + seconds, 0.4);
+    g.setTargetAtTime(this.musicVol * 0.65 * to, t, 0.05);
+    g.setTargetAtTime(this.musicVol * 0.65, t + seconds, 0.4);
   }
 
   /** Bring the music straight back (ends any duck or hush early). */
@@ -423,7 +423,7 @@ class SoundEngine {
     const g = this.musicBus.gain;
     const t = this.ctx.currentTime;
     g.cancelScheduledValues(t);
-    g.setTargetAtTime(this.musicVol * 0.5, t, fade);
+    g.setTargetAtTime(this.musicVol * 0.65, t, fade);
   }
 
   /** Silence before a big reveal. */
