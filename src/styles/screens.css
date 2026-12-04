@@ -232,9 +232,9 @@
   35% { opacity: 1; filter: blur(0); }
   100% { opacity: 1; transform: scale(1); }
 }
-.intro2.credit .i2-logo, .intro2.out .i2-logo { opacity: 0; transform: scale(1.08); transition: opacity 450ms ease, transform 700ms ease; }
+.intro2.byline .i2-logo, .intro2.out .i2-logo { opacity: 0; transform: scale(1.08); transition: opacity 450ms ease, transform 700ms ease; }
 .i2-credit { opacity: 0; gap: 6px; }
-.intro2.credit .i2-credit { opacity: 1; transition: opacity 600ms ease 200ms; }
+.intro2.byline .i2-credit { opacity: 1; transition: opacity 600ms ease 200ms; }
 .intro2.out .i2-credit { opacity: 0; transition: opacity 400ms ease; }
 .i2-a, .i2-orig { color: #e5e5e5; font-weight: 700; letter-spacing: .32em; margin-right: -.32em; font-size: clamp(13px, 1.4vw, 20px); }
 .i2-name { font-family: var(--brand); color: var(--red); font-size: clamp(44px, 8vw, 130px); line-height: 1; }

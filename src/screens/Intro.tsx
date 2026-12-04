@@ -8,7 +8,7 @@ import { sound } from '../audio/sound';
  */
 export function Intro() {
   const { who, go, settings } = useStore();
-  const [phase, setPhase] = useState<'logo' | 'credit' | 'out'>('logo');
+  const [phase, setPhase] = useState<'logo' | 'byline' | 'out'>('logo');
   const done = useRef(false);
   const finish = () => {
     if (done.current) return;
@@ -20,7 +20,7 @@ export function Intro() {
     const at = (ms: number, f: () => void) => window.setTimeout(f, settings.calm ? ms * 0.8 : ms);
     const timers = [
       at(250, () => sound.play('logo')),
-      at(1900, () => setPhase('credit')),
+      at(1900, () => setPhase('byline')),
       at(3300, () => setPhase('out')),
       at(3700, finish),
     ];
