@@ -57,6 +57,10 @@ No names, titles, dates or viewing history are ever sent, and browsers with Do N
 
 Set `VITE_TIP_URL` to any `https://` payment link, for example a Flutterwave donation link (Flutterwave dashboard → **Payment links → Create donation link**). A "Fund my next binge" button then appears on the finale slide, under the share buttons and in the footer. Clicks are counted as the `tip_clicked` event if usage stats are on. Leave it empty to hide every tip button. It is read at build time, so redeploy after changing it.
 
+## SEO and link previews
+
+Set `VITE_SITE_URL` to your live domain (for example `https://bingetape.com`, no trailing slash). It is used for the canonical URL, the link-preview image (`public/og-image.png`, 1200×630), the structured data, `robots.txt` and `sitemap.xml`, which are generated at build time. After you deploy, submit `https://<your-domain>/sitemap.xml` in [Google Search Console](https://search.google.com/search-console), and check how links look with a preview tool such as [opengraph.xyz](https://www.opengraph.xyz).
+
 ## Deploy (Vercel)
 
 1. Push the repo to GitHub.

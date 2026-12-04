@@ -4,14 +4,77 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#000000" />
-    <title>Binge Tape: Your year, binge-watched</title>
-    <meta name="description" content="Turn your Netflix viewing history into a recap you'll actually want to share. Everything runs in your browser." />
-    <meta property="og:title" content="Binge Tape: Your year, binge-watched" />
-    <meta property="og:description" content="Your Netflix year, presented as a series. Your file never leaves your device." />
+    <meta name="color-scheme" content="dark" />
+
+    <title>Binge Tape: Your Netflix year, binge-watched | Free viewing history recap</title>
+    <meta
+      name="description"
+      content="Turn your Netflix viewing history into a Wrapped-style recap: your top 10, binge streaks, genre DNA and shareable posters. Free, no sign-up, and your file never leaves your device."
+    />
+    <meta name="keywords" content="Netflix wrapped, Netflix viewing history, Netflix year in review, Netflix stats, binge-watching recap, Netflix recap" />
+    <meta name="author" content="adtrex" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="__SITE_URL__/" />
+
+    <!-- Link previews (WhatsApp, iMessage, Facebook, LinkedIn, Slack…) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Binge Tape" />
+    <meta property="og:url" content="__SITE_URL__/" />
+    <meta property="og:title" content="Binge Tape: Your Netflix year, binge-watched" />
+    <meta property="og:description" content="Your viewing history, told like a season of TV. Top 10, streaks, genre DNA and posters worth sharing. Free, and your file never leaves your device." />
+    <meta property="og:image" content="__SITE_URL__/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Binge Tape: Your year, binge-watched." />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- X / Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@adtrex_dev" />
+    <meta name="twitter:creator" content="@adtrex_dev" />
+    <meta name="twitter:title" content="Binge Tape: Your Netflix year, binge-watched" />
+    <meta name="twitter:description" content="Your viewing history, told like a season of TV. Free, and your file never leaves your device." />
+    <meta name="twitter:image" content="__SITE_URL__/og-image.png" />
+
+    <!-- Icons / install -->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preconnect" href="https://image.tmdb.org" crossorigin />
+
+    <!-- Structured data: tells search engines this is a free web app -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Binge Tape",
+        "url": "__SITE_URL__/",
+        "image": "__SITE_URL__/og-image.png",
+        "description": "Turn your Netflix viewing history into a Wrapped-style recap with your top 10, binge streaks, genre DNA and shareable posters. Runs entirely in your browser.",
+        "applicationCategory": "EntertainmentApplication",
+        "operatingSystem": "Any (web browser)",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "creator": { "@type": "Person", "name": "adtrex", "sameAs": ["https://x.com/adtrex_dev", "https://www.instagram.com/adtrex_dev"] }
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <!-- Shown to crawlers and anyone without JavaScript; React replaces #root when it loads -->
+    <noscript>
+      <main style="font-family: system-ui, sans-serif; color: #fff; background: #000; padding: 48px 24px; max-width: 720px; margin: 0 auto">
+        <h1>Binge Tape: your Netflix year, binge-watched</h1>
+        <p>
+          Upload the viewing history file you download from your Netflix account and Binge Tape turns it into a recap told like a season of TV:
+          your most-watched shows, your top 10, binge streaks, the shows you dropped after one episode, your genre DNA and posters to share.
+        </p>
+        <p>It's free, there's no sign-up, and your file is processed in your browser. It never leaves your device.</p>
+        <p>Binge Tape needs JavaScript to run. Please turn it on and reload the page.</p>
+        <p><small>Unofficial fan project. Not affiliated with or endorsed by Netflix.</small></p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

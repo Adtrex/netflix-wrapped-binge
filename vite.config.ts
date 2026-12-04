@@ -32,8 +32,44 @@ function devApi(): Plugin {
   };
 }
 
+
+/** SEO: fills the site URL into index.html and serves/emits robots.txt + sitemap.xml (set VITE_SITE_URL). */
+function seo(): Plugin {
+  let site = 'https://bingetape.com';
+  const robots = () => `User-agent: *
+Allow: /
+
+Sitemap: ${site}/sitemap.xml
+`;
+  const sitemap = () =>
+    `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>${site}/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+</urlset>
+`;
+  return {
+    name: 'binge-tape-seo',
+    configResolved(c) {
+      const env = loadEnv(c.mode, process.cwd(), '');
+      site = (env.VITE_SITE_URL || site).replace(/\/+$/, '');
+    },
+    transformIndexHtml: (html) => html.replaceAll('__SITE_URL__', site),
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        if (req.url === '/robots.txt') return void (res.setHeader('Content-Type', 'text/plain'), res.end(robots()));
+        if (req.url === '/sitemap.xml') return void (res.setHeader('Content-Type', 'application/xml'), res.end(sitemap()));
+        next();
+      });
+    },
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: 'robots.txt', source: robots() });
+      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap() });
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), devApi()],
+  plugins: [react(), devApi(), seo()],
   worker: { format: 'es' },
   test: { environment: 'node' },
 } as never);
