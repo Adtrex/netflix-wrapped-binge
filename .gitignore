@@ -1,0 +1,8 @@
+node_modules
+dist
+.env
+.env.local
+.vercel
+# personal viewing history used for local tests only
+tests/fixtures/NetflixViewingHistory.csv
+*.local

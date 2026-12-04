@@ -1,0 +1,25 @@
+{
+  "sfx": {
+    "sting": "sting.mp3", "impact": "impact.mp3", "whoosh": ["whoosh.mp3", "whoosh2.mp3"], "click": "click.mp3", "tick": "tick.mp3",
+    "drop": "drop.mp3", "confirm": "confirm.mp3", "ding": "ding.mp3", "pop": "pop.mp3", "tom": "tom.mp3", "sparkle": "sparkle.mp3",
+    "rimshot": "rimshot.mp3", "stamp": "stamp.mp3", "blip": "blip.mp3", "arp": "arp.mp3", "buzz": "buzz.mp3", "shutter": "shutter.mp3",
+    "riser": "riser.mp3", "mystery": "mystery.mp3", "crickets": "crickets.mp3", "tapestop": "tapestop.mp3"
+  },
+  "music": { "setup": "music-setup.mp3", "binge": "music-binge.mp3", "reveal": "music-reveal.mp3", "credits": "music-credits.mp3" },
+  "genre": {
+    "thriller": "genre-thriller.mp3", "horror": "genre-horror.mp3", "comedy": "genre-comedy.mp3", "drama": "genre-drama.mp3",
+    "scifi": "genre-scifi.mp3", "action": "genre-action.mp3", "docs": "genre-docs.mp3", "reality": "genre-reality.mp3"
+  },
+  "genreSting": {
+    "thriller": "sting-thriller.mp3", "horror": "sting-horror.mp3", "comedy": "sting-comedy.mp3", "drama": "sting-drama.mp3",
+    "scifi": "sting-scifi.mp3", "action": "sting-action.mp3", "docs": "sting-docs.mp3", "reality": "sting-reality.mp3"
+  },
+  "gain": {
+    "sting": 1, "impact": 0.85, "whoosh": 0.4, "click": 0.22, "tick": 0.18, "drop": 0.45, "confirm": 0.35, "ding": 0.3, "pop": 0.35,
+    "tom": 0.55, "sparkle": 0.3, "rimshot": 0.55, "stamp": 0.6, "blip": 0.25, "arp": 0.28, "buzz": 0.3, "shutter": 0.45, "riser": 0.6,
+    "mystery": 0.55, "crickets": 0.5, "tapestop": 0.55,
+    "music-setup": 0.85, "music-binge": 0.7, "music-reveal": 0.9, "music-credits": 1,
+    "genre-thriller": 0.8, "genre-horror": 0.75, "genre-comedy": 0.7, "genre-drama": 0.85,
+    "sting-genre": 0.9, "genre-scifi": 0.8, "genre-action": 0.7, "genre-docs": 0.8, "genre-reality": 0.7
+  }
+}
