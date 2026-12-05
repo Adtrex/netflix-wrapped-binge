@@ -9,9 +9,9 @@ type Umami = { track: (event: string, data?: Props) => void };
 
 export type Event =
   | 'file_loaded' // a real file was parsed
-  | 'sample_used'
-  | 'story_started'
-  | 'story_finished'
+  | 'sample_used' // { from: where the sample was started }
+  | 'story_started' // { sample: true/false }
+  | 'story_finished' // { sample: true/false }
   | 'poster_downloaded'
   | 'poster_shared'
   | 'poster_copied'

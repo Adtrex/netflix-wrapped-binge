@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useStore } from '../lib/store';
+import { track } from '../lib/analytics';
 import { handOff, isTouch, VIEWING_ACTIVITY_URL } from '../lib/pendingFile';
 import { Icon } from './ui';
 
@@ -145,11 +146,28 @@ export function DropAnywhere() {
   );
 }
 
+/** On the sample's profile picker, season picker and title card: a pinned reminder that it's made up, with a way out. */
+export function SampleBar() {
+  const { isSample, screen, go } = useStore();
+  if (!isSample || !['who', 'seasons', 'billboard'].includes(screen)) return null;
+  return (
+    <aside className="sample-dock sample-pin" aria-label="You're viewing sample data">
+      <div className="sd-copy">
+        <p className="sd-title">This is a sample recap<span className="sd-more">. Want to see yours?</span></p>
+        <p className="sd-body">Made-up household. Your own file never leaves your device.</p>
+      </div>
+      <button className="btn light" onClick={() => { track('sample_cta', { where: screen }); go('upload'); }}>
+        Try it with yours
+      </button>
+    </aside>
+  );
+}
+
 /** Pinned "see a sample" bar on the home screen: a full-width bar on phones, a floating card on desktop. */
 export function SampleDock() {
   const { go } = useStore();
   const open = () => {
-    sessionStorage.setItem('binged:autosample', '1');
+    sessionStorage.setItem('binged:autosample', 'dock');
     go('upload');
   };
   return (

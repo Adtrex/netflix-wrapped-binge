@@ -38,11 +38,14 @@ export function Upload() {
   const input = useRef<HTMLInputElement>(null);
   const started = useRef(0);
   const isSampleRun = useRef(false);
+  const sampleFrom = useRef('upload'); // for the sample_used count: which button started it
 
   useEffect(() => {
     enrichAvailable().then(setTmdb);
-    if (sessionStorage.getItem('binged:autosample')) {
+    const from = sessionStorage.getItem('binged:autosample');
+    if (from) {
       sessionStorage.removeItem('binged:autosample');
+      sampleFrom.current = from === '1' ? 'home' : from;
       run({ kind: 'sample', year: new Date().getFullYear() });
     }
     // a file dropped on another screen (or anywhere on this one) starts right away
@@ -114,7 +117,7 @@ export function Upload() {
     if (phase !== 'finishing' || !result) return;
     const t = setTimeout(() => {
       setData(result);
-      if (isSampleRun.current) track('sample_used');
+      if (isSampleRun.current) track('sample_used', { from: sampleFrom.current });
       else track('file_loaded', { format: result.format, profiles: bucket(result.profiles.length), years: bucket(result.years.length) });
       setProfile(null);
       setName(''); // a new file starts with no name unless its profiles provide one

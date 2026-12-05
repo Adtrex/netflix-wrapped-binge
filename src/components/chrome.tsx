@@ -35,7 +35,7 @@ export function SampleTag({ className = '' }: { className?: string }) {
 }
 
 /** Shown to people who tried the sample: nudges them to load their own file. */
-export function SampleNudge({ where, compact }: { where: 'browse'; compact?: boolean }) {
+export function SampleNudge({ where, compact }: { where: string; compact?: boolean }) {
   const { isSample, go } = useStore();
   if (!isSample) return null;
   return (
@@ -174,7 +174,7 @@ export function Menu() {
               onMouseEnter={() => setHover(i)}
               onFocus={() => setHover(i)}
               onClick={() => {
-                if (it.label === 'Try with sample data') sessionStorage.setItem('binged:autosample', '1');
+                if (it.label === 'Try with sample data') sessionStorage.setItem('binged:autosample', 'menu');
                 go(it.screen, { storyAt: it.at });
               }}
             >

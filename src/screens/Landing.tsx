@@ -64,7 +64,7 @@ export function Landing() {
   }, []);
 
   const start = (k: 'upload' | 'sample') => {
-    if (k === 'sample') sessionStorage.setItem('binged:autosample', '1');
+    if (k === 'sample') sessionStorage.setItem('binged:autosample', 'home-panel');
     go('upload');
   };
 

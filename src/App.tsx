@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { StoreProvider, useStore } from './lib/store';
 import { Menu, Nav } from './components/chrome';
-import { DropAnywhere } from './components/getfile';
+import { DropAnywhere, SampleBar } from './components/getfile';
 import { Landing } from './screens/Landing';
 import { Guide } from './screens/Guide';
 import { Upload } from './screens/Upload';
@@ -39,7 +39,7 @@ function Screens() {
   return (
     <>
       {!immersive && <Nav />}
-      <div key={screen} className="screen fade-in" style={{ animationDuration: '450ms' }}>
+      <div key={screen} className={`screen fade-in ${isSample && ['who', 'seasons', 'billboard'].includes(screen) ? 'with-sample-bar' : ''}`} style={{ animationDuration: '450ms' }}>
         {screen === 'landing' && <Landing />}
         {screen === 'guide' && <Guide />}
         {screen === 'upload' && <Upload />}
@@ -53,6 +53,7 @@ function Screens() {
       </div>
       <Menu />
       <DropAnywhere />
+      <SampleBar />
       <div className="grain" aria-hidden="true" />
     </>
   );

@@ -12,7 +12,7 @@ import type { EpisodeId } from '../engine/types';
 
 export function Player() {
   const store = useStore();
-  const { stats, go, storyAt, settings, setSettings, who } = store;
+  const { stats, go, storyAt, settings, setSettings, who, isSample } = store;
   const list = stats?.episodes ?? [];
   const [idx, setIdx] = useState(() => Math.max(0, storyAt ? list.indexOf(storyAt) : 0));
   const [paused, setPaused] = useState(false);
@@ -69,13 +69,13 @@ export function Player() {
 
   // anonymous usage counts: started, and reached the finale
   const finished = useRef(false);
-  useEffect(() => track('story_started'), []);
+  useEffect(() => track('story_started', { sample: isSample }), []); // eslint-disable-line react-hooks/exhaustive-deps
   // keep the screen on while the story plays; pausing lets the phone sleep again
   useWakeLock(!paused);
   useEffect(() => {
     if (id === 'finale' && !finished.current) {
       finished.current = true;
-      track('story_finished');
+      track('story_finished', { sample: isSample });
     }
   }, [id]);
 

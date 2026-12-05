@@ -666,3 +666,10 @@ body { font-size: clamp(15px, 1.05vw, 19px); line-height: 1.45; }
 .howto-toggle[open] > summary { margin-bottom: 14px; }
 /* desktop shows the demo straight away, so the toggle label isn't needed */
 @media (min-width: 900px) { .howto-toggle > summary { display: none; } }
+
+/* Sample bar on the profile / season / title screens: keep page content clear of it */
+@media (max-width: 599px) {
+  .with-sample-bar .page, .with-sample-bar .billboard { padding-bottom: calc(84px + var(--safe-b)); }
+  .sample-pin .sd-body { display: none; }
+}
+@media (min-width: 600px) { .with-sample-bar .bb-content { padding-bottom: calc(clamp(40px, 8vh, 90px) + 90px); } }
