@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { StoreProvider, useStore } from './lib/store';
 import { Menu, Nav } from './components/chrome';
+import { DropAnywhere } from './components/getfile';
 import { Landing } from './screens/Landing';
 import { Guide } from './screens/Guide';
 import { Upload } from './screens/Upload';
@@ -51,6 +52,7 @@ function Screens() {
         {screen === 'share' && !isSample && <Share />}
       </div>
       <Menu />
+      <DropAnywhere />
       <div className="grain" aria-hidden="true" />
     </>
   );

@@ -561,3 +561,108 @@ body { font-size: clamp(15px, 1.05vw, 19px); line-height: 1.45; }
   .sn-btns .btn { flex: 0 1 auto; padding-inline: 18px; }
   .sn-link { flex: none; font-size: 13px; }
 }
+
+/* ── Getting the file: two steps, a looping how-to, drop-anywhere, pinned sample ── */
+.upload { max-width: 1200px; }
+.upload-steps { display: grid; gap: 28px; margin-top: 32px; }
+@media (min-width: 900px) { .upload-steps { grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; } }
+.ustep { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.ustep-n { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; color: #fff; }
+.ustep-n span { width: 26px; height: 26px; border-radius: 50%; background: #fff; color: #000; display: grid; place-items: center; font-size: 13px; font-weight: 800; }
+.ustep .dropzone { margin-top: 0; }
+.ustep .trust { margin-top: 0; }
+/* back from the Netflix tab: on phones, the drop target moves to the top */
+@media (max-width: 899px) { .upload.is-back .ustep:last-child { order: -1; } }
+
+.open-netflix { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.open-netflix .btn, a.btn { text-decoration: none; }
+.open-netflix .btn { font-size: 17px; min-height: 54px; padding: 0 28px; }
+.on-tips { margin: 0; font-size: 15px; line-height: 1.5; color: rgba(255,255,255,.72); max-width: 52ch; }
+.on-tips b { color: #fff; font-weight: 700; }
+.on-phone { padding: 10px 12px; border-radius: 6px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); font-size: 14px; }
+@media (max-width: 599px) { .open-netflix .btn { width: 100%; justify-content: center; } }
+
+.dropzone { cursor: pointer; border-radius: 8px; border-style: dashed; border-width: 2px; }
+.dropzone:hover, .dropzone:focus-visible { border-color: rgba(255,255,255,.6); background: rgba(255,255,255,.03); }
+.dropzone .serif b.dz-file { color: #fff; font-weight: 700; overflow-wrap: anywhere; display: inline-block; }
+.dropzone.ready { border-color: var(--red); border-style: solid; background: rgba(209,10,17,.08); animation: dz-ready 1.6s ease-in-out infinite; }
+@keyframes dz-ready { 50% { box-shadow: 0 0 0 6px rgba(209,10,17,.18), 0 0 60px rgba(209,10,17,.25) inset; } }
+@media (max-width: 599px) { .dropzone .l { font-size: 24px; word-break: normal; } }
+
+/* The how-to: a tiny generic browser window that loops through the three clicks */
+.howto { margin: 0; display: grid; gap: 14px; }
+.howto-screen { border-radius: 8px; overflow: hidden; border: 1px solid rgba(255,255,255,.14); background: #0b0b0b; max-width: 460px; }
+.ht-bar { display: flex; align-items: center; gap: 6px; padding: 8px 10px; background: #1f1f1f; font-size: 11px; color: rgba(255,255,255,.55); }
+.ht-bar i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.2); }
+.ht-bar span { margin-left: 8px; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,.07); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ht-body { position: relative; height: 190px; padding: 16px; overflow: hidden; }
+.ht-profiles { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 14px; transition: opacity .4s, transform .4s; }
+.ht-profiles span { width: 46px; height: 46px; border-radius: 6px; opacity: .85; transition: transform .3s, box-shadow .3s; }
+.beat-0 .ht-profiles .me { transform: scale(1.12); box-shadow: 0 0 0 3px #fff; }
+.ht-list { position: absolute; inset: 16px; display: flex; flex-direction: column; gap: 9px; opacity: 0; transform: translateY(14px); transition: opacity .4s, transform .6s; }
+.ht-list b { font-size: 15px; font-weight: 800; color: #fff; margin-bottom: 2px; }
+.ht-list span { height: 8px; border-radius: 4px; background: rgba(255,255,255,.16); }
+.ht-dl { align-self: flex-start; margin-top: 4px; font-style: normal; font-size: 12px; font-weight: 700; color: #fff; padding: 5px 10px; border-radius: 4px; border: 1px solid rgba(255,255,255,.3); transition: background .3s, border-color .3s, box-shadow .3s; }
+.beat-1 .ht-profiles, .beat-2 .ht-profiles, .beat-3 .ht-profiles { opacity: 0; transform: scale(.94); }
+.beat-1 .ht-list, .beat-2 .ht-list, .beat-3 .ht-list { opacity: 1; transform: none; }
+.beat-2 .ht-dl, .beat-3 .ht-dl { background: var(--red); border-color: var(--red); box-shadow: 0 0 0 4px rgba(209,10,17,.3); }
+.ht-file { position: absolute; left: 50%; bottom: 14px; transform: translate(-50%, 30px); display: flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 6px; background: #fff; color: #000; font-size: 12px; font-weight: 700; white-space: nowrap; opacity: 0; transition: opacity .3s, transform .4s var(--ease-out); }
+.beat-3 .ht-file { opacity: 1; transform: translate(-50%, 0); }
+.ht-cursor { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: rgba(255,255,255,.9); box-shadow: 0 0 0 4px rgba(255,255,255,.25); left: 60%; top: 70%; transition: left .7s var(--ease-out), top .7s var(--ease-out), opacity .3s; }
+.beat-0 .ht-cursor { left: calc(50% - 82px); top: calc(50% + 4px); }
+.beat-1 .ht-cursor { left: 40%; top: 30%; }
+.beat-2 .ht-cursor { left: 70px; top: 128px; }
+.beat-3 .ht-cursor { opacity: 0; }
+.ht-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; color: rgba(255,255,255,.5); }
+.ht-steps li { display: flex; align-items: center; gap: 7px; transition: color .3s; }
+.ht-steps .ht-n { width: 20px; height: 20px; border-radius: 50%; border: 1px solid currentColor; display: grid; place-items: center; font-size: 11px; font-weight: 700; }
+.ht-steps li.on { color: #fff; font-weight: 600; }
+.ht-steps li.on .ht-n { background: var(--red); border-color: var(--red); color: #fff; }
+.ht-steps li.done { color: rgba(255,255,255,.8); }
+@media (prefers-reduced-motion: reduce) { .howto * { transition: none !important; } }
+
+.guide-fast { display: grid; gap: 24px; margin: 28px 0 36px; }
+@media (min-width: 900px) { .guide-fast { grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; } }
+
+/* Drag a file over any pre-upload screen */
+.drop-anywhere { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; background: rgba(10,10,10,.86); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); pointer-events: none; animation: da-in .15s ease; }
+.da-inner { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 48px; margin: var(--m); border: 2px dashed var(--red); border-radius: 12px; width: min(720px, calc(100% - 2 * var(--m))); }
+.da-inner svg { color: var(--red); }
+@keyframes da-in { from { opacity: 0; } }
+
+/* Pinned sample: full-width bar on phones, floating card bottom-right on bigger screens */
+.sample-dock { position: fixed; z-index: 45; display: flex; align-items: center; gap: 14px; background: rgba(24,24,24,.94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.14); animation: dock-in .5s .6s var(--ease-out) both; }
+.sd-copy { min-width: 0; }
+.sd-title { margin: 0; font-weight: 700; font-size: 15px; color: #fff; }
+.sd-body { margin: 2px 0 0; font-size: 13px; color: rgba(255,255,255,.65); }
+.sample-dock .btn { flex: none; gap: 8px; }
+@keyframes dock-in { from { opacity: 0; transform: translateY(24px); } }
+@media (max-width: 599px) {
+  .sample-dock { left: 0; right: 0; bottom: 0; padding: 12px var(--m) calc(12px + var(--safe-b)); border-width: 1px 0 0; justify-content: space-between; }
+  .sample-dock .sd-body { display: none; }
+  .sample-dock .btn { min-height: 44px; padding: 0 16px; }
+  .landing { padding-bottom: calc(72px + var(--safe-b)); }
+}
+@media (min-width: 600px) {
+  .sample-dock { right: var(--m); bottom: calc(var(--m) + var(--safe-b)); padding: 14px 14px 14px 18px; border-radius: 10px; box-shadow: 0 18px 50px rgba(0,0,0,.55); max-width: 420px; }
+  .landing .site-foot { padding-bottom: calc(110px + var(--safe-b)); }
+}
+.sd-more { display: none; }
+@media (min-width: 600px) { .sd-more { display: inline; } }
+@media (min-width: 600px) { .sd-title, .sd-body { white-space: nowrap; } .sample-dock { max-width: none; } }
+
+/* Already have the file: a shortcut above the steps (phones only; on desktop the drop box is already in view) */
+.have-file { display: none; }
+@media (max-width: 899px) {
+  .have-file { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; padding: 12px 12px 12px 16px; border-radius: 8px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); font-weight: 600; font-size: 15px; }
+  .have-file .btn { min-height: 42px; padding: 0 16px; flex: none; }
+  .upload-steps { margin-top: 24px; }
+  .upload .xl { font-size: clamp(34px, 10vw, 56px); }
+}
+.howto-toggle > summary { cursor: pointer; font-size: 15px; font-weight: 600; color: rgba(255,255,255,.8); list-style: none; display: inline-flex; align-items: center; gap: 8px; }
+.howto-toggle > summary::-webkit-details-marker { display: none; }
+.howto-toggle > summary::before { content: '▸'; transition: transform .2s; }
+.howto-toggle[open] > summary::before { transform: rotate(90deg); }
+.howto-toggle[open] > summary { margin-bottom: 14px; }
+/* desktop shows the demo straight away, so the toggle label isn't needed */
+@media (min-width: 900px) { .howto-toggle > summary { display: none; } }

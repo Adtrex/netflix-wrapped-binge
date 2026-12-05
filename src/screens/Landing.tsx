@@ -3,6 +3,7 @@ import { useStore } from '../lib/store';
 import { FitText, GenPoster, Icon } from '../components/ui';
 import { Footer } from '../components/chrome';
 import { img, trending } from '../lib/enrich';
+import { SampleDock } from '../components/getfile';
 
 const CHAPTERS = [
   { n: 'Chapter one', t: 'Upload', go: 'upload' as const },
@@ -120,9 +121,6 @@ export function Landing() {
           <button className="btn primary" onClick={() => start('upload')}>
             Get started <Icon.right />
           </button>
-          <button className="btn" onClick={() => start('sample')}>
-            Try with sample data
-          </button>
           <button className="btn ghost" onClick={() => go('guide')}>
             How to get your file
           </button>
@@ -134,8 +132,8 @@ export function Landing() {
 
       <section className="how">
         {[
-          ['01', 'Download', 'Grab your viewing history from your Netflix account. It takes thirty seconds.'],
-          ['02', 'Drop it in', 'We read it right here in your browser. No accounts, no uploads, no servers.'],
+          ['01', 'Download', 'One button takes you to your Netflix viewing activity. Click Download all. That’s it.'],
+          ['02', 'Drop it in', 'Drop the file anywhere on this site. We read it right here in your browser. No accounts, no uploads.'],
           ['03', 'Press play', 'Your year plays out as a series. Twelve-ish episodes. One persona. Full credits.'],
           ['04', 'Share it', 'Story, square and wide cards. Hide anything you’d rather not explain.'],
         ].map(([n, t, d], i) => (
@@ -151,6 +149,7 @@ export function Landing() {
         <hr className="rule" />
       </section>
       <Footer />
+      <SampleDock />
     </main>
   );
 }

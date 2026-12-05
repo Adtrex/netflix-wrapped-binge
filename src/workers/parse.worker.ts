@@ -20,8 +20,21 @@ async function readText(file: File): Promise<string> {
     filter: (f) => /viewingactivity\.csv$/i.test(f.name) || /viewinghistory.*\.csv$/i.test(f.name),
   });
   const name = Object.keys(files).sort((a) => (/viewingactivity/i.test(a) ? -1 : 1))[0];
-  if (!name) throw Object.assign(new Error('No ViewingActivity.csv inside that zip.'), { code: 'BNG-410' });
+  if (!name)
+    throw Object.assign(new Error('That zip doesn’t have your viewing history inside. If it’s the full data export, give it a day: Netflix sometimes sends it in parts. Or grab the quick file instead.'), { code: 'BNG-410' });
   return strFromU8(files[name]);
+}
+
+/** Catch the usual mix-ups by name before reading anything, with a message that says what to do instead. */
+function checkName(file: File) {
+  const name = file.name.toLowerCase();
+  const ext = name.includes('.') ? name.split('.').pop()! : '';
+  if (/rating/.test(name))
+    throw Object.assign(new Error('That’s your ratings file. On the Viewing activity page, switch from Rating to Viewing, then click Download all.'), { code: 'BNG-415' });
+  if (/\.crdownload$|\.part$|\.download$/.test(name))
+    throw Object.assign(new Error('That download hadn’t finished yet. Wait a second for it to complete, then drop it again.'), { code: 'BNG-415' });
+  if (ext && ext !== 'csv' && ext !== 'zip' && ext !== 'txt')
+    throw Object.assign(new Error(`That’s a .${ext} file. Binge Tape needs the .csv from Netflix’s Viewing activity page.`), { code: 'BNG-415' });
 }
 
 self.onmessage = async (e: MessageEvent<WorkerIn>) => {
@@ -33,6 +46,7 @@ self.onmessage = async (e: MessageEvent<WorkerIn>) => {
       post({ type: 'done', result: parseRows(rows, headers) });
       return;
     }
+    checkName(msg.file);
     const text = (await readText(msg.file)).replace(/^﻿/, '');
     const rows: Row[] = [];
     let headers: string[] = [];
@@ -51,7 +65,7 @@ self.onmessage = async (e: MessageEvent<WorkerIn>) => {
         error: (err: Error) => reject(err),
       });
     });
-    if (!rows.length) throw Object.assign(new Error('That file is empty.'), { code: 'BNG-204' });
+    if (!rows.length) throw Object.assign(new Error('That file is empty. If you just made a new profile, there’s no history yet, so try the profile you actually watch on.'), { code: 'BNG-204' });
     const result = parseRows(rows, headers, { locale: msg.locale });
     if (!result.plays.length) throw Object.assign(new Error('No viewing activity found.'), { code: 'BNG-204' });
     post({ type: 'done', result });
@@ -61,7 +75,10 @@ self.onmessage = async (e: MessageEvent<WorkerIn>) => {
     post({
       type: 'error',
       code,
-      message: code === 'BNG-404' ? 'That file doesn’t look like a viewing history.' : e2.message || 'Something went wrong reading that file.',
+      message:
+        code === 'BNG-404'
+          ? 'That CSV doesn’t look like a Netflix viewing history. It might be a different download, like billing or another app’s export.'
+          : e2.message || 'Something went wrong reading that file.',
     });
   }
 };

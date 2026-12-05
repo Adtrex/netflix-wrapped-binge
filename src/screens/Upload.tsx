@@ -6,6 +6,8 @@ import { Footer } from '../components/chrome';
 import type { ParseResult } from '../engine/types';
 import type { WorkerIn, WorkerOut } from '../workers/parse.worker';
 import { enrichAvailable } from '../lib/enrich';
+import { isTouch, onHandOff, takePending, VIEWING_ACTIVITY_URL } from '../lib/pendingFile';
+import { HowToDemo, OpenNetflix } from '../components/getfile';
 
 const JOKES = [
   'Reading your file…',
@@ -21,8 +23,12 @@ type Phase = 'idle' | 'loading' | 'finishing' | 'error';
 export function Upload() {
   const { go, setData, setName, enrichOn, setEnrichOn, remember, setRemember, setIsSample, setProfile, setYear } = useStore();
   const [phase, setPhase] = useState<Phase>('idle');
-  const [drag, setDrag] = useState(false);
   const [dropped, setDropped] = useState(false);
+  const [back, setBack] = useState(false); // came back from the Netflix tab: the drop target takes centre stage
+  const away = useRef(false);
+  const zone = useRef<HTMLDivElement>(null);
+  const touch = isTouch();
+  const [narrow] = useState(() => matchMedia('(max-width: 899px)').matches); // phones: the demo starts folded
   const [rows, setRows] = useState(0);
   const [reel, setReel] = useState<string[]>([]);
   const [joke, setJoke] = useState(0);
@@ -39,7 +45,27 @@ export function Upload() {
       sessionStorage.removeItem('binged:autosample');
       run({ kind: 'sample', year: new Date().getFullYear() });
     }
+    // a file dropped on another screen (or anywhere on this one) starts right away
+    const pick = () => onFileRef.current(takePending());
+    pick();
+    return onHandOff(pick);
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // once the layout has switched to "welcome back", bring the drop target into view
+  useEffect(() => {
+    if (back) zone.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, [back]);
+
+  // after "Get my Netflix history", returning to this tab means they probably have the file
+  useEffect(() => {
+    const onVis = () => {
+      if (document.visibilityState !== 'visible' || !away.current) return;
+      away.current = false;
+      setBack(true);
+    };
+    document.addEventListener('visibilitychange', onVis);
+    return () => document.removeEventListener('visibilitychange', onVis);
   }, []);
 
   useEffect(() => {
@@ -105,19 +131,23 @@ export function Upload() {
     setTimeout(() => setDropped(false), 700);
     run({ kind: 'file', file: f, locale: navigator.language });
   };
+  const onFileRef = useRef(onFile);
+  onFileRef.current = onFile;
 
   if (phase === 'error' && err)
     return (
       <main className="page error-screen">
         <div className="glitch-once">
           <p className="micro">Error {err.code}</p>
-          <h1 className="xl" style={{ marginTop: 12 }}>Something went wrong.</h1>
-          <p className="serif" style={{ maxWidth: '52ch', marginTop: 20 }}>
-            {err.message} Upload <em>NetflixViewingHistory.csv</em> (the quick file) or the full data-export <em>.zip</em>.
+          <h1 className="xl" style={{ marginTop: 12 }}>{err.code === 'BNG-500' ? 'Something went wrong.' : 'Not quite the right file.'}</h1>
+          <p className="serif" style={{ maxWidth: '52ch', marginTop: 20 }}>{err.message}</p>
+          <p className="serif muted" style={{ maxWidth: '52ch', marginTop: 12 }}>
+            You want <em>NetflixViewingHistory.csv</em>: Viewing activity, then <em>Download all</em>. Drop it anywhere on this page.
           </p>
           <div className="row" style={{ marginTop: 28 }}>
             <button className="btn primary" onClick={() => setPhase('idle')}>Try another file</button>
-            <button className="btn" onClick={() => go('guide')}>How to get the right file</button>
+            <a className="btn" href={VIEWING_ACTIVITY_URL} target="_blank" rel="noopener noreferrer">Open Viewing activity ↗</a>
+            <button className="btn ghost" onClick={() => go('guide')}>Step-by-step help</button>
           </div>
         </div>
       </main>
@@ -147,43 +177,68 @@ export function Upload() {
     );
 
   return (
-    <main className="page upload">
+    <main className={`page upload ${back ? 'is-back' : ''}`}>
       <p className="micro fade-up">Chapter one</p>
       <h1 className="xl" style={{ marginTop: 12 }}>
-        <span className="mask"><span>Drop your file.</span></span>
+        <span className="mask"><span>{back ? 'Got your file?' : 'Two clicks and a drop.'}</span></span>
       </h1>
-      <div
-        className={`dropzone ${drag ? 'drag' : ''} ${dropped ? 'dropped' : ''}`}
-        onDragOver={(e) => {
-          e.preventDefault();
-          setDrag(true);
-        }}
-        onDragLeave={() => setDrag(false)}
-        onDrop={(e) => {
-          e.preventDefault();
-          setDrag(false);
-          onFile(e.dataTransfer.files?.[0]);
-        }}
-      >
-        <div className="dz-icon" aria-hidden="true">
-          <Icon.download size={44} />
+
+      {!back && (
+        <div className="have-file">
+          <span>Already have your file?</span>
+          <button type="button" className="btn light" onClick={() => input.current?.click()}>Choose file</button>
         </div>
-        <p className="l">{drag ? 'Drop it' : 'NetflixViewingHistory.csv'}</p>
-        <p className="serif muted">or the full data-export .zip</p>
-        <button className="btn primary" onClick={() => input.current?.click()}>
-          Choose file
-        </button>
-        <input ref={input} type="file" accept=".csv,.zip,text/csv,application/zip" hidden onChange={(e) => onFile(e.target.files?.[0])} />
-        <p className="dz-help">
-          Don’t have it yet?{' '}
-          <button type="button" className="dz-link" onClick={() => go('guide')}>How to get your file</button>
-          <span className="dz-sep" aria-hidden="true">·</span>
-          <a className="dz-link" href="https://www.netflix.com/viewingactivity" target="_blank" rel="noopener noreferrer">Open Netflix viewing activity ↗</a>
-        </p>
+      )}
+
+      <div className="upload-steps">
+        <section className="ustep" aria-labelledby="ustep1">
+          <p className="ustep-n micro" id="ustep1"><span>1</span> Don’t have a file? Get it from Netflix</p>
+          <OpenNetflix onOpen={() => (away.current = true)} />
+          <details className="howto-toggle" open={!narrow}>
+            <summary>Show me how</summary>
+            <HowToDemo />
+          </details>
+        </section>
+
+        <section className="ustep" aria-labelledby="ustep2">
+          <p className="ustep-n micro" id="ustep2"><span>2</span> Drop it here</p>
+          <div
+            ref={zone}
+            className={`dropzone ${back ? 'ready' : ''} ${dropped ? 'dropped' : ''}`}
+            role="button"
+            tabIndex={0}
+            aria-label="Choose your NetflixViewingHistory.csv file"
+            onClick={() => input.current?.click()}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                input.current?.click();
+              }
+            }}
+          >
+            <div className="dz-icon" aria-hidden="true">
+              <Icon.download size={44} />
+            </div>
+            <p className="l">{back ? 'Drop it here' : touch ? 'Tap to choose your file' : 'Drop your file anywhere'}</p>
+            <p className="serif muted">
+              {touch ? 'It’s in your Downloads or Files app as ' : 'Look for '}
+              <b className="dz-file">NetflixViewingHistory.csv</b>
+            </p>
+            <span className="btn primary" aria-hidden="true">Choose file</span>
+            <input ref={input} type="file" accept=".csv,.zip,text/csv,application/zip" hidden
+              onClick={(e) => e.stopPropagation()}
+              onChange={(e) => {
+                onFile(e.target.files?.[0]);
+                e.target.value = ''; // so picking the same file again still fires
+              }}
+            />
+            <p className="dz-help">Your recap starts the moment the file lands. The full data-export .zip works too.</p>
+          </div>
+          <p className="trust micro">
+            <span className="lock" aria-hidden="true" /> Your file never leaves your device. Everything runs in your browser, with nothing uploaded.
+          </p>
+        </section>
       </div>
-      <p className="trust micro">
-        <span className="lock" aria-hidden="true" /> Your file never leaves your device. Everything runs in your browser.
-      </p>
 
       <div className="upload-options">
         <hr className="rule" />
@@ -207,7 +262,7 @@ export function Upload() {
           Try with sample data
         </button>
         <button className="btn ghost" onClick={() => go('guide')}>
-          Where do I find my file?
+          More help: other devices &amp; the full export
         </button>
       </div>
       <Footer />

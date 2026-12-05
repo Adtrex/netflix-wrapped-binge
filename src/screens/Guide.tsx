@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useStore } from '../lib/store';
 import { Icon } from '../components/ui';
 import { Footer } from '../components/chrome';
+import { HowToDemo, OpenNetflix } from '../components/getfile';
 
 const PATHS = {
   quick: {
@@ -11,13 +12,13 @@ const PATHS = {
     steps: {
       Web: [
         'Go to netflix.com and sign in.',
-        'Open Account, then Profiles, and pick your profile.',
+        'Open Account, then Profiles, and pick your profile. The file only covers that one profile.',
         'Choose Viewing activity.',
         'Scroll to the bottom and click Download all. You’ll get NetflixViewingHistory.csv.',
       ],
       'Phone app': [
         'The app can’t download the file, so open netflix.com in your phone’s browser instead.',
-        'Tap your profile icon, then Account, then Profiles, and pick your profile.',
+        'Tap your profile icon, then Account, then Profiles, and pick your profile. If the Netflix app opens instead, copy the link into your browser.',
         'Tap Viewing activity, then Download all at the bottom of the page.',
         'The file lands in your Downloads or Files app.',
       ],
@@ -60,6 +61,10 @@ export function Guide() {
       <h1 className="xl" style={{ marginTop: 12 }}>
         <span className="mask"><span>Two ways in.</span></span>
       </h1>
+      <div className="guide-fast">
+        <OpenNetflix />
+        <HowToDemo />
+      </div>
       <div className="guide-platforms row" role="tablist" aria-label="Device">
         {(Object.keys(PATHS.quick.steps) as Platform[]).map((p) => (
           <button key={p} role="tab" aria-selected={platform === p} className={`micro nav-link ${platform === p ? 'active' : ''}`} onClick={() => setPlatform(p)}>
