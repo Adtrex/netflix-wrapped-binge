@@ -94,7 +94,7 @@ export function Landing() {
             </button>
           ))}
         </div>
-        <h1 className="sr-only">Binge Tape: your year, binge-watched</h1>
+        <h1 className="sr-only">Netflix Wrapped 2026 by Binge Tape: your year, binge-watched</h1>
         <FitText spread className="display wordmark" max={420}>BINGE TAPE</FitText>
       </section>
 
